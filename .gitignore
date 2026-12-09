@@ -1,2 +1,7 @@
 # Original upstream repository - kept locally as reference
 /wisecow/
+
+# TLS private material - do not commit
+kubernetes/tls/*.key
+kubernetes/tls/*.crt
+kubernetes/tls/*.pem
