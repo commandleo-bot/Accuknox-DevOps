@@ -1,28 +1,45 @@
-# Cow wisdom web server
 
-## Prerequisites
+## Problem 2: Automation Scripts
 
+This project includes two automation scripts developed using Bash and Python.
+
+### 1. System Health Monitoring (Bash)
+
+**File:** `scripts/system_health.sh`
+
+Monitors the EC2 Linux system and reports:
+- CPU utilization
+- Memory utilization
+- Disk utilization
+- Resource status (OK or WARNING)
+
+**Execution:**
+```bash
+chmod +x scripts/system_health.sh
+./scripts/system_health.sh
 ```
-sudo apt install fortune-mod cowsay -y
+
+A custom warning threshold can also be specified:
+
+```bash
+./scripts/system_health.sh 90
 ```
 
-## How to use?
+### 2. Application Health Checker (Python)
 
-1. Run `./wisecow.sh`
-2. Point the browser to server port (default 4499)
+**File:** `scripts/app_health_check.py`
 
-## What to expect?
-![wisecow](https://github.com/nyrahul/wisecow/assets/9133227/8d6bfde3-4a5a-480e-8d55-3fef60300d98)
+Checks web application availability using HTTP or HTTPS.
 
-# Problem Statement
-Deploy the wisecow application as a k8s app
+Features:
+- HTTP response status code
+- Application availability
+- Response time measurement
+- Connection error and timeout handling
 
-## Requirement
-1. Create Dockerfile for the image and corresponding k8s manifest to deploy in k8s env. The wisecow service should be exposed as k8s service.
-2. Github action for creating new image when changes are made to this repo
-3. [Challenge goal]: Enable secure TLS communication for the wisecow app.
+**Execution:**
+```bash
+python3 scripts/app_health_check.py http://localhost:4499
+```
 
-## Expected Artifacts
-1. Github repo containing the app with corresponding dockerfile, k8s manifest, any other artifacts needed.
-2. Github repo with corresponding github action.
-3. Github repo should be kept private and the access should be enabled for following github IDs: nyrahul
+**Validation:** Successfully tested against the Wisecow application running in Docker. Received HTTP 200 with application status HEALTHY.

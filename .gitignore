@@ -5,3 +5,7 @@
 kubernetes/tls/*.key
 kubernetes/tls/*.crt
 kubernetes/tls/*.pem
+
+# Python cache files
+__pycache__/
+*.py[cod]
